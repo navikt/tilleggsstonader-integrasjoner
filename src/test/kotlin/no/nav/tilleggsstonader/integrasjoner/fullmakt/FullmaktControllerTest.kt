@@ -1,12 +1,18 @@
 package no.nav.tilleggsstonader.integrasjoner.fullmakt
 
 import com.github.tomakehurst.wiremock.client.WireMock.badRequest
+import com.github.tomakehurst.wiremock.client.WireMock.equalToJson
 import com.github.tomakehurst.wiremock.client.WireMock.okJson
 import com.github.tomakehurst.wiremock.client.WireMock.post
+import com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor
 import com.github.tomakehurst.wiremock.client.WireMock.serverError
 import com.github.tomakehurst.wiremock.client.WireMock.stubFor
+import com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo
+import com.github.tomakehurst.wiremock.client.WireMock.verify
 import no.nav.tilleggsstonader.integrasjoner.IntegrationTest
 import no.nav.tilleggsstonader.integrasjoner.util.FileUtil
+import no.nav.tilleggsstonader.kontrakter.felles.JsonMapperProvider.jsonMapper
+import no.nav.tilleggsstonader.kontrakter.fullmakt.FullmektigDto
 import no.nav.tilleggsstonader.libs.test.httpclient.ProblemDetailUtil.catchProblemDetailException
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
@@ -17,6 +23,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.test.context.TestPropertySource
 import org.springframework.web.client.exchange
+import tools.jackson.module.kotlin.readValue
 
 @TestPropertySource(properties = ["clients.repr-api.uri=http://localhost:28085"])
 class FullmaktControllerTest : IntegrationTest() {
@@ -30,11 +37,60 @@ class FullmaktControllerTest : IntegrationTest() {
     }
 
     @Test
-    fun `data mappes når respons er OK`() {
+    fun `henter aktive fullmaktsforhold fra v2 og mapper lesetemaer uten krav om skriverettighet`() {
         stubResponse(HttpStatus.OK)
         val response = kallFullmektige()
         assertThat(response.statusCode).isEqualTo(HttpStatus.OK)
-        assertThat(response.body).contains(fullmektigIdent)
+        val body = requireNotNull(response.body)
+        val fullmektige = jsonMapper.readValue<List<FullmektigDto>>(body)
+        assertThat(fullmektige).hasSize(1)
+        assertThat(fullmektige.single().fullmektigIdent).isEqualTo(fullmektigIdent)
+        assertThat(fullmektige.single().temaer).containsExactlyInAnyOrder("TSO", "TSR", "AAP")
+        val felter =
+            jsonMapper
+                .readTree(body)
+                .first()
+                .propertyNames()
+                .toSet()
+        assertThat(felter).containsExactlyInAnyOrder("fullmektigIdent", "temaer")
+        verify(
+            postRequestedFor(urlEqualTo(REPR_V2_PATH))
+                .withRequestBody(equalToJson("""{"ident":"$fullmaktsgiverIdent"}""")),
+        )
+    }
+
+    @Test
+    fun `returnerer tom liste når REPR ikke har aktive fullmaktsforhold`() {
+        stubFor(post(REPR_V2_PATH).willReturn(okJson("[]")))
+
+        val response = kallFullmektige()
+
+        assertThat(response.statusCode).isEqualTo(HttpStatus.OK)
+        assertThat(jsonMapper.readValue<List<FullmektigDto>>(requireNotNull(response.body))).isEmpty()
+    }
+
+    @Test
+    fun `beholder fullmaktsforhold med tomme rettigheter i integrasjoner`() {
+        stubFor(
+            post(REPR_V2_PATH).willReturn(
+                okJson(
+                    """
+                    [{
+                        "fullmaktsgiver": "$fullmaktsgiverIdent",
+                        "fullmektig": "$fullmektigIdent",
+                        "leserettigheter": [],
+                        "skriverettigheter": []
+                    }]
+                    """.trimIndent(),
+                ),
+            ),
+        )
+
+        val response = kallFullmektige()
+
+        assertThat(jsonMapper.readValue<List<FullmektigDto>>(requireNotNull(response.body))).containsExactly(
+            FullmektigDto(fullmektigIdent = fullmektigIdent, temaer = emptyList()),
+        )
     }
 
     @Test
@@ -85,12 +141,14 @@ private fun stubResponse(responseType: HttpStatus) {
         }
 
     stubFor(
-        post("/api/internbruker/fullmakt/fullmaktsgiver")
+        post(REPR_V2_PATH)
             .willReturn(
                 response.withHeader("Content-Type", "application/json"),
             ),
     )
 }
+
+private const val REPR_V2_PATH = "/api/v2/internbruker/fullmakt/kan-representeres-av"
 
 private object FullmaktResponseStubs {
     val ok: String = FileUtil.readFile("fullmakt/ok.json")
