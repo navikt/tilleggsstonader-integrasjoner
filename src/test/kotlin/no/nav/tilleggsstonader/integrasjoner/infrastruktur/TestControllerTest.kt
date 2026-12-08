@@ -29,7 +29,7 @@ import java.time.LocalDateTime
 class TestControllerTest : IntegrationTest() {
     val json = """{"tekst":"abc","dato":"2023-01-01","tidspunkt":"2023-01-01T12:00:03"}"""
     val feilJson =
-        """{"detail":"Ukjent feil","instance":"/api/test/error","status":500,"title":"Internal Server Error"}"""
+        """{"detail":"Ukjent feil","status":500,"title":"Internal Server Error"}"""
 
     @BeforeEach
     fun setUp() {
