@@ -3,13 +3,13 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 val javaVersion = JavaLanguageVersion.of(25)
 val tomcatVersion = "11.0.22"
-val springdocVersion = "3.1.0"
+val springdocVersion = "3.2.1"
 val tilleggsstønaderLibsVersion = "2026.05.06-12.26.7cb4f43fb62a"
 val tilleggsstønaderKontrakterVersion = "2026.12.07-20.36.edcb46bfd69b"
 val tokenSupportVersion = "6.0.12"
-val wiremockSpringVersion = "4.2.2"
+val wiremockSpringVersion = "4.4.3"
 
-val mockkVersion = "1.14.11"
+val mockkVersion = "1.14.13"
 
 group = "no.nav.tilleggsstonader.integrasjoner"
 version = "1.0.0"
@@ -17,14 +17,14 @@ version = "1.0.0"
 plugins {
     application
 
-    kotlin("jvm") version "2.4.10"
-    id("com.diffplug.spotless") version "8.9.0"
-    id("io.github.ben-manes.versions") version "0.61.0"
+    kotlin("jvm") version "2.4.21"
+    id("com.diffplug.spotless") version "8.12.0"
+    id("io.github.ben-manes.versions") version "0.67.0"
     id("se.patrikerdes.use-latest-versions") version "0.2.19"
 
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    kotlin("plugin.spring") version "2.4.10"
+    kotlin("plugin.spring") version "2.4.21"
 }
 
 repositories {
@@ -51,9 +51,9 @@ configurations.all {
     resolutionStrategy {
         failOnNonReproducibleResolution()
         force(
-            "org.bouncycastle:bcutil-jdk18on:1.85",
+            "org.bouncycastle:bcutil-jdk18on:1.87",
             "org.bouncycastle:bcprov-jdk18on:1.85",
-            "org.bouncycastle:bcpkix-jdk18on:1.85",
+            "org.bouncycastle:bcpkix-jdk18on:1.87",
         )
     }
 }
