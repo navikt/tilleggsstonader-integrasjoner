@@ -9,8 +9,10 @@ import no.nav.tilleggsstonader.kontrakter.oppgave.vent.OppdaterPåVentRequest
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.SettPåVentRequest
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.SettPåVentResponse
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.TaAvVentRequest
+import no.nav.tilleggsstonader.kontrakter.oppgave.vent.TaAvVentSystemRequest
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
+import java.time.LocalDate
 import java.util.Optional.of
 import java.util.Optional.ofNullable
 
@@ -76,6 +78,33 @@ class SettPåVentService(
             } else {
                 ""
             }
+        return oppdaterOppgaveAvVent(
+            oppgave = oppgave,
+            frist = request.frist,
+            beskrivelse = SettPåVentBeskrivelseUtil.taAvVent(oppgave, request),
+            tilordnetRessurs = tilordnetRessurs,
+            endretAvEnhetsnr = request.endretAvEnhetsnr,
+        )
+    }
+
+    fun taAvVentSystem(request: TaAvVentSystemRequest): SettPåVentResponse {
+        val oppgave = oppgaveService.hentOppgave(request.oppgaveId)
+        return oppdaterOppgaveAvVent(
+            oppgave = oppgave,
+            frist = request.frist,
+            beskrivelse = SettPåVentBeskrivelseUtil.taAvVentSystem(oppgave = oppgave, request = request),
+            tilordnetRessurs = null,
+            endretAvEnhetsnr = OppgaveService.MASKINELL_ENHET,
+        )
+    }
+
+    private fun oppdaterOppgaveAvVent(
+        oppgave: Oppgave,
+        frist: LocalDate,
+        beskrivelse: String,
+        tilordnetRessurs: String?,
+        endretAvEnhetsnr: String?,
+    ): SettPåVentResponse {
         val enhet = oppgave.tildeltEnhetsnr ?: error("Oppgave=${oppgave.id} mangler enhetsnummer")
         val mappeId = oppgaveService.finnMappe(enhet, OppgaveMappe.KLAR).id
         val oppdatertOppgave =
@@ -84,10 +113,10 @@ class SettPåVentService(
                     id = oppgave.id,
                     versjon = oppgave.versjon,
                     tilordnetRessurs = tilordnetRessurs,
-                    fristFerdigstillelse = request.frist,
-                    beskrivelse = SettPåVentBeskrivelseUtil.taAvVent(oppgave, request),
+                    fristFerdigstillelse = frist,
+                    beskrivelse = beskrivelse,
                     mappeId = ofNullable(mappeId),
-                    endretAvEnhetsnr = request.endretAvEnhetsnr,
+                    endretAvEnhetsnr = endretAvEnhetsnr,
                 ),
             )
         return SettPåVentResponse(oppgave.id, oppgaveVersjon = oppdatertOppgave.versjon)
