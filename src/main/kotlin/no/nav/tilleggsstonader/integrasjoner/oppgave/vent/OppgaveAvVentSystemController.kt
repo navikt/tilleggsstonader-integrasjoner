@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @ProtectedWithClaims(issuer = "azuread")
-@RequestMapping(OppgaveAvVentSystemController.PATH)
+@RequestMapping("/api/oppgave/vent/ta-av-vent-system")
 class OppgaveAvVentSystemController(
     private val settPåVentService: SettPåVentService,
 ) {
@@ -31,9 +31,5 @@ class OppgaveAvVentSystemController(
             throw ApiFeil("Oppgave-ID må være positiv", HttpStatus.BAD_REQUEST)
         }
         return settPåVentService.taAvVentSystem(request = request)
-    }
-
-    companion object {
-        const val PATH = "/api/oppgave/vent/ta-av-vent-system"
     }
 }
