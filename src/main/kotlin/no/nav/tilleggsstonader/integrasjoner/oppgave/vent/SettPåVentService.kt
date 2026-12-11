@@ -94,7 +94,7 @@ class SettPåVentService(
             frist = request.frist,
             beskrivelse = SettPåVentBeskrivelseUtil.taAvVentSystem(oppgave = oppgave, request = request),
             tilordnetRessurs = null,
-            endretAvEnhetsnr = "9999",
+            endretAvEnhetsnr = OppgaveService.MASKINELL_ENHET,
         )
     }
 
