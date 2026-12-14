@@ -24,7 +24,9 @@ object SikkerhetsContext {
     fun kallKommerFra(vararg eksternApplikasjon: EksternApplikasjon): Boolean {
         val applikasjonsnavn = applikasjonsnavnFraToken()
         logger.info("Applikasjonsnavn: $applikasjonsnavn")
-        return eksternApplikasjon.any { applikasjonsnavn.contains(it.namespaceAppNavn) }
+        return eksternApplikasjon.any {
+            applikasjonsnavn == it.namespaceAppNavn || applikasjonsnavn.endsWith("-${it.namespaceAppNavn}")
+        }
     }
 
     fun erKallFraTilleggsstønader(): Boolean {

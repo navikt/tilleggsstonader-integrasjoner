@@ -5,7 +5,7 @@ val javaVersion = JavaLanguageVersion.of(25)
 val tomcatVersion = "11.0.22"
 val springdocVersion = "3.2.1"
 val tilleggsstønaderLibsVersion = "2026.05.06-12.26.7cb4f43fb62a"
-val tilleggsstønaderKontrakterVersion = "2026.12.07-20.36.edcb46bfd69b"
+val tilleggsstønaderKontrakterVersion = "2026.12.11-13.22.4b3d487a34ff"
 val tokenSupportVersion = "6.0.12"
 val wiremockSpringVersion = "4.4.3"
 

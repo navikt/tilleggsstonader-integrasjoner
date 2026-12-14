@@ -5,6 +5,7 @@ import no.nav.tilleggsstonader.kontrakter.oppgave.Oppgave
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.OppdaterPåVentRequest
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.SettPåVentRequest
 import no.nav.tilleggsstonader.kontrakter.oppgave.vent.TaAvVentRequest
+import no.nav.tilleggsstonader.kontrakter.oppgave.vent.TaAvVentSystemRequest
 import no.nav.tilleggsstonader.libs.utils.medGosysTid
 import no.nav.tilleggsstonader.libs.utils.norskFormat
 import java.time.LocalDate
@@ -59,6 +60,16 @@ object SettPåVentBeskrivelseUtil {
             kommentarRad.påNyRadEllerTomString() +
             nåværendeBeskrivelse(oppgave)
     }
+
+    fun taAvVentSystem(
+        oppgave: Oppgave,
+        request: TaAvVentSystemRequest,
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
+    ): String =
+        "--- ${tidspunkt.medGosysTid()} System ---" +
+            "\nTatt av vent" +
+            request.kommentar?.let { "Kommentar: $it" }.påNyRadEllerTomString() +
+            nåværendeBeskrivelse(oppgave)
 
     private fun String?.påNyRadEllerTomString(): String = this?.trim()?.takeIf { it.isNotBlank() }?.let { "\n$it" } ?: ""
 

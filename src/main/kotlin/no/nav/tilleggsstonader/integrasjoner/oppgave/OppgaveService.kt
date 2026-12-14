@@ -243,6 +243,10 @@ class OppgaveService(
     ) {
         oppgaveClient.fjernBehandlesAvApplikasjon(OppgaveFjernBehandlesAvApplikasjon(oppgaveId, versjon))
     }
+
+    companion object {
+        const val MASKINELL_ENHET = "9999"
+    }
 }
 
 data class OppgaveFjernBehandlesAvApplikasjon(
