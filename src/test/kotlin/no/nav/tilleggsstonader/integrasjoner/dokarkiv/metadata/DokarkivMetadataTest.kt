@@ -2,6 +2,7 @@ package no.nav.tilleggsstonader.integrasjoner.dokarkiv.metadata
 
 import no.nav.tilleggsstonader.kontrakter.dokarkiv.Dokumenttype
 import no.nav.tilleggsstonader.kontrakter.felles.Stønadstype
+import no.nav.tilleggsstonader.kontrakter.felles.Tema
 import no.nav.tilleggsstonader.kontrakter.felles.tilBehandlingstema
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -27,7 +28,7 @@ internal class DokarkivMetadataTest {
 
     @ParameterizedTest
     @EnumSource(value = Stønadstype::class)
-    fun `alle stønader skal være koblet til metadata for div typer brev`(stønadstype: Stønadstype) {
+    fun `stønader med dokumentflyt skal være koblet til metadata for div typer brev`(stønadstype: Stønadstype) {
         listOf(
             MetadataInformasjon("FrittståendeBrevMetadata", "_FRITTSTÅENDE_BREV"),
             MetadataInformasjon("InterntVedtakMetadata", "_INTERNT_VEDTAK"),
@@ -82,6 +83,12 @@ internal class DokarkivMetadataTest {
     @EnumSource(value = Dokumenttype::class)
     fun `dokumenttype mapper til metadata med samme dokumenttype i parameterene`(dokumenttype: Dokumenttype) {
         assertThat(dokumenttype.tilMetadata().dokumenttype).isEqualTo(dokumenttype)
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = Dokumenttype::class, names = ["REISE_ARBEID_.*"], mode = EnumSource.Mode.MATCH_ALL)
+    fun `dokumenter for reise for å komme i arbeid arkiveres med tema TSR`(dokumenttype: Dokumenttype) {
+        assertThat(dokumenttype.tilMetadata().tema).isEqualTo(Tema.TSR)
     }
 
     private fun hentAlleDokumentMedadataKlasser() =
