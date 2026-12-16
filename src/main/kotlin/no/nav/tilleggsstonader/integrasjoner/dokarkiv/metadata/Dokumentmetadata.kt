@@ -138,4 +138,12 @@ fun Dokumenttype.tilMetadata(): Dokumentmetadata =
             ReiseOppstartAvslutningHjemreiseTsrKlageVedtak
         Dokumenttype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_KLAGE_INTERNT_VEDTAK ->
             ReiseOppstartAvslutningHjemreiseTsrKlageInterntVedtak
+
+        Dokumenttype.REISE_ARBEID_SØKNAD -> ReiseArbeidSøknadMetadata
+        Dokumenttype.REISE_ARBEID_SØKNAD_VEDLEGG -> ReiseArbeidSøknadVedleggMetadata
+        Dokumenttype.REISE_ARBEID_VEDTAKSBREV -> ReiseArbeidVedtaksbrevMetadata
+        Dokumenttype.REISE_ARBEID_FRITTSTÅENDE_BREV -> ReiseArbeidFrittståendeBrevMetadata
+        Dokumenttype.REISE_ARBEID_INTERNT_VEDTAK -> ReiseArbeidInterntVedtakMetadata
+        Dokumenttype.REISE_ARBEID_KLAGE_VEDTAKSBREV -> ReiseArbeidKlageVedtak
+        Dokumenttype.REISE_ARBEID_KLAGE_INTERNT_VEDTAK -> ReiseArbeidKlageInterntVedtak
     }
