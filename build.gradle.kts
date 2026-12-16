@@ -17,7 +17,7 @@ version = "1.0.0"
 plugins {
     application
 
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("com.diffplug.spotless") version "8.12.0"
     id("io.github.ben-manes.versions") version "0.67.0"
     id("se.patrikerdes.use-latest-versions") version "0.2.19"
