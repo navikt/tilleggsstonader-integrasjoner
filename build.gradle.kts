@@ -3,7 +3,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 val javaVersion = JavaLanguageVersion.of(25)
 val tomcatVersion = "11.0.22"
-val springdocVersion = "3.2.1"
+val springdocVersion = "3.3.0"
 val tilleggsstønaderLibsVersion = "2026.05.06-12.26.7cb4f43fb62a"
 val tilleggsstønaderKontrakterVersion = "2026.12.16-19.23.7c22d8daf3df"
 val tokenSupportVersion = "6.0.12"
