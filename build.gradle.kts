@@ -7,7 +7,7 @@ val springdocVersion = "3.3.0"
 val tilleggsstønaderLibsVersion = "2026.05.06-12.26.7cb4f43fb62a"
 val tilleggsstønaderKontrakterVersion = "2026.12.16-19.23.7c22d8daf3df"
 val tokenSupportVersion = "6.0.12"
-val wiremockSpringVersion = "4.4.3"
+val wiremockSpringVersion = "4.4.5"
 
 val mockkVersion = "1.14.13"
 
@@ -22,7 +22,7 @@ plugins {
     id("io.github.ben-manes.versions") version "0.67.0"
     id("se.patrikerdes.use-latest-versions") version "0.2.19"
 
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("plugin.spring") version "2.4.21"
 }
